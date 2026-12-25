@@ -1,0 +1,30 @@
+CITATION.cff
+  h_f546a35e7e85b2 2-3,6-7,23-45
+README.md
+  h_f546a35e7e85b2 3-17,144-158
+docs/assets/style.css
+  h_f546a35e7e85b2 1-429
+docs/google0678dcd7dabc5907.html
+  h_f546a35e7e85b2 1
+docs/index.html
+  h_f546a35e7e85b2 1-177
+docs/llms-full.txt
+  h_f546a35e7e85b2 1-44
+docs/llms.txt
+  h_f546a35e7e85b2 1-25
+docs/robots.txt
+  h_f546a35e7e85b2 1-28
+docs/sitemap.xml
+  h_f546a35e7e85b2 1-21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "cef838079b913b5b58f519d2249ce5105825abf1",
+  "prompts": {},
+  "humans": {
+    "h_f546a35e7e85b2": {
+      "author": "torch <torch@U-9H41LCVP-2257.local>"
+    }
+  }
+}

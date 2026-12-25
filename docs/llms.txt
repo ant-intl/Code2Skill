@@ -1,0 +1,25 @@
+# Code2Skill & CodeSkillBank
+
+> Official machine-readable index for Code2Skill (arXiv:2609.05571): Grounded Skill Synthesis from Code at Scale for Agentic Intelligence.
+
+## Why Code2Skill (Motivation)
+- Trajectory-based skill banks (ExpeL, Trace2Skill, SkillRL-Bank) require costly online environment rollouts before learning reusable skills.
+- Document-derived skills lack executable evidence and rigorous verification.
+- Maintained source code already encodes battle-tested procedures with hard executable ground truth—requiring zero prior agent experience.
+
+## Official Links
+- Project Page: https://ant-intl.github.io/Code2Skill/
+- Interactive Explorer (DeveloperSkillHubs): https://ant-international-research.github.io/developer-skill-hubs/
+- arXiv Paper: https://arxiv.org/abs/2609.05571
+- GitHub Code: https://github.com/ant-intl/Code2Skill
+- Hugging Face Dataset (CodeSkillBank): https://huggingface.co/datasets/ant-intl/DeveloperSkills-Code2Skill
+- Hugging Face Paper: https://huggingface.co/papers/2609.05571
+
+## Verified Headline Metrics
+- Scale: 19,769 GitHub repos -> 1,006,822 accepted source skill records -> 750,748 purpose cards, 945,993 edges, 3,600 confirmed recurring patterns.
+- Broad Eval (72 pairs, 9 model settings x 8 benchmarks): macro-average 42.90 -> 47.90 (+11.7% relative), 57/72 wins, 9/9 wins on SWE-bench Verified & AIME 2026.
+- vs. Trajectory Skill Banks (7 shared benchmarks, unified interface): Code2Skill 49.5 (7/7 wins) vs. Oracle 40.1, SkillRL-Bank 32.8, Trace2Skill 31.0, ExpeL 27.9.
+- AI-Generated vs. Human Code: 93.50% vs. 93.00% pass rate on LiveCodeBench (400 tasks).
+
+## Extended Reference
+- Full Reference: https://ant-intl.github.io/Code2Skill/llms-full.txt

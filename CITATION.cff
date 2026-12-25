@@ -1,8 +1,10 @@
 cff-version: 1.2.0
-message: "If you use Code2Skill, please cite the accompanying paper."
-title: "Code2Skill"
+message: "If you use Code2Skill or CodeSkillBank in your research, please cite our paper (arXiv:2609.05571)."
+title: "Code2Skill: Grounded Skill Synthesis from Code at Scale for Agentic Intelligence"
 type: software
 version: 0.1.0
+repository-code: "https://github.com/ant-intl/Code2Skill"
+url: "https://ant-intl.github.io/Code2Skill/"
 authors:
   - family-names: Tong
     given-names: Yongqi
@@ -18,3 +20,26 @@ authors:
     given-names: Jiang-Ming
   - family-names: Wu
     given-names: Wei
+preferred-citation:
+  type: article
+  title: "Grounded Skill Synthesis from Code at Scale for Agentic Intelligence"
+  authors:
+    - family-names: Tong
+      given-names: Yongqi
+    - family-names: Wang
+      given-names: Pan
+    - family-names: Wang
+      given-names: Hang
+    - family-names: Li
+      given-names: Jianshe
+    - family-names: Zhang
+      given-names: Xin
+    - family-names: Yang
+      given-names: Jiang-Ming
+    - family-names: Wu
+      given-names: Wei
+  year: 2026
+  identifiers:
+    - type: other
+      value: "arXiv:2609.05571"
+  url: "https://arxiv.org/abs/2609.05571"

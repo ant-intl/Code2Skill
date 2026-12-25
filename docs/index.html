@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Code2Skill (arXiv:2609.05571) — Grounded Skill Synthesis from Code at Scale for Agentic Intelligence</title>
+  <meta name="description" content="Official project page for Code2Skill and CodeSkillBank (arXiv:2609.05571): why source code beats costly trajectories and unverified docs for synthesizing 1,006,822 reusable agent skills (+11.7% avg gain across 72 evaluations)." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <meta name="google-site-verification" content="ZwWm5S5HzpokF5b1xCJUb0lt-uhu9mLBVsDYedqkPH0" />
+  <meta name="msvalidate.01" content="FFC3DB83667679633FE0F3F8C06B6D12" />
+  <link rel="canonical" href="https://ant-intl.github.io/Code2Skill/" />
+  <link rel="alternate" type="text/plain" title="LLMs.txt" href="./llms.txt" />
+
+  <meta name="citation_title" content="Grounded Skill Synthesis from Code at Scale for Agentic Intelligence" />
+  <meta name="citation_author" content="Yongqi Tong" />
+  <meta name="citation_author" content="Pan Wang" />
+  <meta name="citation_author" content="Hang Wang" />
+  <meta name="citation_author" content="Jianshe Li" />
+  <meta name="citation_author" content="Xin Zhang" />
+  <meta name="citation_author" content="Jiang-Ming Yang" />
+  <meta name="citation_author" content="Wei Wu" />
+  <meta name="citation_publication_date" content="2026/09/04" />
+  <meta name="citation_arxiv_id" content="2609.05571" />
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2609.05571" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Code2Skill &amp; CodeSkillBank (arXiv:2609.05571)" />
+  <meta property="og:description" content="1,006,822 verified procedural skills from 19,769 GitHub repos. +11.7% avg gain across 72 evaluations; beats trajectory skill banks 49.5 vs 40.1 Oracle." />
+  <meta property="og:url" content="https://ant-intl.github.io/Code2Skill/" />
+  <meta property="og:image" content="https://ant-intl.github.io/Code2Skill/assets/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Code2Skill (arXiv:2609.05571) — Grounded Skill Synthesis from Code" />
+  <meta name="twitter:description" content="Why wait for costly agent rollouts? 1M+ verified code-grounded agent skills, +11.7% relative avg gain, 9/9 wins on SWE-bench Verified." />
+  <meta name="twitter:image" content="https://ant-intl.github.io/Code2Skill/assets/og.png" />
+
+  <link rel="stylesheet" href="./assets/style.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "url": "https://ant-intl.github.io/Code2Skill/", "name": "Code2Skill Official Project Page"}, {"@type": "ScholarlyArticle", "headline": "Grounded Skill Synthesis from Code at Scale for Agentic Intelligence", "alternateName": ["Code2Skill", "CodeSkillBank"], "identifier": "arXiv:2609.05571", "sameAs": ["https://arxiv.org/abs/2609.05571", "https://huggingface.co/papers/2609.05571"], "datePublished": "2026-09-04", "author": [{"@type": "Person", "name": "Yongqi Tong"}, {"@type": "Person", "name": "Pan Wang"}, {"@type": "Person", "name": "Hang Wang"}, {"@type": "Person", "name": "Jianshe Li"}, {"@type": "Person", "name": "Xin Zhang"}, {"@type": "Person", "name": "Jiang-Ming Yang"}, {"@type": "Person", "name": "Wei Wu"}], "description": "Code2Skill synthesizes 1,006,822 verifiable procedural agent skills from 19,769 maintained GitHub repositories via source-body-blind regeneration and equivalence checking, improving agent performance by +11.7% relative across 72 evaluations."}, {"@type": "SoftwareSourceCode", "name": "Code2Skill", "codeRepository": "https://github.com/ant-intl/Code2Skill", "programmingLanguage": "Python"}, {"@type": "Dataset", "name": "CodeSkillBank (DeveloperSkills-Code2Skill)", "url": "https://huggingface.co/datasets/ant-intl/DeveloperSkills-Code2Skill"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why synthesize agent skills from source code instead of agent trajectories or documentation?", "acceptedAnswer": {"@type": "Answer", "text": "Trajectory-based synthesis requires expensive online interactions inside target environments before acquiring skills, while document-derived skills lack executable verification. Maintained source code requires zero prior agent rollouts and provides hard executable ground truth for blind-regeneration verification."}}, {"@type": "Question", "name": "How does Code2Skill compare against trajectory-derived skill banks like ExpeL, Trace2Skill, and SkillRL-Bank?", "acceptedAnswer": {"@type": "Answer", "text": "Under a unified downstream interface across 7 shared benchmarks, Code2Skill wins all 7/7 with a 49.5 average compared to SkillRL-Bank (32.8), Trace2Skill (31.0), ExpeL (27.9), and a per-benchmark Oracle (40.1)."}}]}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top">Code<span>2Skill</span></a>
+      <nav class="top-nav">
+        <a href="#motivation">Why Code2Skill</a>
+        <a href="#comparison">vs. Trajectory Banks</a>
+        <a href="#pipeline">7-Stage Pipeline</a>
+        <a href="#results">Results</a>
+        <a href="#quickstart">Quick Start</a>
+        <a href="#citation">BibTeX</a>
+        <a href="./llms.txt">llms.txt</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <span class="eyebrow">arXiv:2609.05571 · cs.SE / cs.CL · Ant International</span>
+      <h1>Code2Skill: Grounded Skill Synthesis from Code at Scale for Agentic Intelligence</h1>
+      <p class="authors">Yongqi Tong, Pan Wang, Hang Wang, Jianshe Li, Xin Zhang, Jiang-Ming Yang, Wei Wu</p>
+      <p class="lead">
+        <strong>Why existing skill banks hit a cold-start &amp; grounding wall:</strong> Trajectory-based skill synthesis requires thousands of costly online rollouts inside target environments before an agent can learn anything, while document-derived skills rely on unverified prose that drifts from real execution.
+        <strong>Code2Skill</strong> turns <strong>19,769 maintained GitHub repositories</strong> into <strong>1,006,822 verifiable procedural skill records</strong> (<strong>CodeSkillBank</strong>) using source-body-blind regeneration—requiring <strong>zero prior agent trajectories</strong>.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://arxiv.org/abs/2609.05571" rel="noopener">arXiv Paper</a>
+        <a class="btn btn-primary" href="https://github.com/ant-intl/Code2Skill" rel="noopener">GitHub Code</a>
+        <a class="btn" href="https://huggingface.co/datasets/ant-intl/DeveloperSkills-Code2Skill" rel="noopener">HF Dataset (CodeSkillBank)</a>
+        <a class="btn" href="https://ant-international-research.github.io/developer-skill-hubs/" rel="noopener">DeveloperSkillHubs Explorer</a>
+        <a class="btn" href="https://huggingface.co/papers/2609.05571" rel="noopener">HF Paper</a>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi"><div class="kpi-value">1,006,822</div><div class="kpi-label">Verified skill records (750,748 purpose cards)</div></div>
+        <div class="kpi"><div class="kpi-value">+11.7%</div><div class="kpi-label">Relative macro gain (42.90 &rarr; 47.90, 57/72 wins)</div></div>
+        <div class="kpi"><div class="kpi-value">49.5 vs 40.1</div><div class="kpi-label">Beats trajectory-bank Oracle across 7/7 benchmarks</div></div>
+        <div class="kpi"><div class="kpi-value">93.50%</div><div class="kpi-label">Pass rate on AI-generated code (vs 93.00% human)</div></div>
+      </div>
+    </div>
+
+    <section id="motivation">
+      <h2>Motivation: Why Source Code Unlocks Scalable, Verifiable Agent Skills</h2>
+      <div class="insights-grid">
+        <article class="insight-card">
+          <div class="insight-tag">1. Cold-Start Bottleneck of Trajectories</div>
+          <h3>Trajectories cannot bootstrap unfamiliar environments</h3>
+          <p>Methods like ExpeL, Trace2Skill, and SkillRL-Bank only distill skills <em>after</em> agents already succeed inside an expensive interactive sandbox. When entering a new software stack or domain, they start empty-handed.</p>
+        </article>
+        <article class="insight-card">
+          <div class="insight-tag">2. Verification Gap of Prose Documentation</div>
+          <h3>Docs describe intentions, not edge-case invariants</h3>
+          <p>High-level READMEs and blog tutorials omit lock ordering, error recovery branches, and failure invariants—and cannot be verified against an executable reference body.</p>
+        </article>
+        <article class="insight-card">
+          <div class="insight-tag">3. Concrete Grounded Case (Paper Fig. 2)</div>
+          <h3>Real production recovery logic from AdGuard DNSproxy</h3>
+          <p>From <code>AdguardTeam/dnsproxy</code> (commit <code>f35ca3e</code>), Code2Skill distills <code>recoverDoQAfterCachedQUICFailure</code>: retry only cached-connection failures, close before reacquiring, clear the token store only on <code>Err0RTTRejected</code>, plus explicit anti-goals—verified via blind code reconstruction.</p>
+        </article>
+      </div>
+      <div class="callout">
+        <strong>Three Layers of the Release:</strong> <strong>Code2Skill</strong> (automated 7-stage synthesis &amp; blind-regeneration verification pipeline) &rarr; <strong>CodeSkillBank</strong> (Hugging Face dataset <code>ant-intl/DeveloperSkills-Code2Skill</code>) &rarr; <strong>DeveloperSkillHubs</strong> (interactive web explorer).
+      </div>
+    </section>
+
+    <section id="comparison">
+      <h2>Code2Skill vs. Trajectory-Derived Skill Banks (Paper Table 2)</h2>
+      <p>Evaluated under a unified downstream interface across <strong>7 shared benchmarks</strong> (DS4-Flash reasoning, 5-run mean). Code2Skill wins <strong>all 7/7 benchmarks</strong> by 6.6–13.3 points over the strongest trajectory baseline:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Skill Bank</th><th>Source Modality</th><th class="num">7-Benchmark Avg</th><th class="num">Gap vs. Code2Skill</th></tr></thead>
+          <tbody>
+            <tr class="top-row"><td>Code2Skill (Ours)</td><td>Maintained GitHub source code (zero prior trajectories)</td><td class="num good">49.5</td><td class="num good">Best on 7/7</td></tr>
+            <tr><td>Best-of-Baselines Oracle</td><td>Per-benchmark best trajectory baseline</td><td class="num">40.1</td><td class="num">-9.4 pts</td></tr>
+            <tr><td>SkillRL-Bank</td><td>Online agent interaction trajectories</td><td class="num">32.8</td><td class="num">-16.7 pts</td></tr>
+            <tr><td>Trace2Skill</td><td>Online agent interaction trajectories</td><td class="num">31.0</td><td class="num">-18.5 pts</td></tr>
+            <tr><td>ExpeL</td><td>Online agent interaction trajectories</td><td class="num">27.9</td><td class="num">-21.6 pts</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="pipeline">
+      <h2>How Verification Works: Source-Body-Blind Regeneration</h2>
+      <p>Instead of blindly summarizing code, Code2Skill runs a 7-stage pipeline: (1) source-unit tagging &rarr; (2) typed extraction (<code>atomic</code>, <code>composite</code>, <code>pattern</code>) &rarr; (3) <strong>source-body-blind regeneration</strong> (reconstructing the implementation from only the skill &amp; interface, hiding body, repo name, and path) &rarr; (4) source-aware equivalence judgment &rarr; (5) adjudication separating unsupported skills from regeneration misses &rarr; (6) closed-vocabulary feature tagging &rarr; (7) deterministic purpose indexing by <code>(task_family, intent_action, intent_target)</code>.</p>
+      <p>In human evaluation (Table 4), accepted records achieve <strong>92%</strong> description accuracy, <strong>84%</strong> direct-equivalence reconstruction correctness, and <strong>80%</strong> retention value (vs. 32% / 0% / 28% for rejected candidates).</p>
+    </section>
+
+    <section id="results">
+      <h2>Broad Downstream &amp; Scaling Evidence (Tables 1 &amp; 3)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Benchmark / Experiment</th><th class="num">Result</th><th>Details</th></tr></thead>
+          <tbody>
+            <tr class="top-row"><td>72 Protocol-Matched Evaluations (9 models &times; 8 benchmarks)</td><td class="num good">42.90 &rarr; 47.90 (+11.7%)</td><td>57/72 wins; 9/9 wins on SWE-bench Verified &amp; AIME 2026</td></tr>
+            <tr><td>SWE-bench Verified Highlights</td><td class="num">16.84 &rarr; 37.05 / 69.08 &rarr; 72.80</td><td>Qwen3.5-27B (+20.21), Qwen3.6-27B (30.53&rarr;50.32), GPT 5.2 (69.08&rarr;72.80)</td></tr>
+            <tr><td>Coding-RL Pilot (Qwen3-32B SWE-World, Step 150)</td><td class="num">24% &rarr; 38%</td><td>Policy/verifier guidance reaches 31–32%; post-generation review reaches 38%</td></tr>
+            <tr><td>Summary Rendering Efficiency (k=3)</td><td class="num">-88.9% context</td><td>6,352 &rarr; 707 chars while matching or outperforming full skill records</td></tr>
+            <tr><td>AI-Generated vs. Human Code (LiveCodeBench, 400 tasks)</td><td class="num">93.50% vs. 93.00%</td><td>Scales naturally as AI-generated software expands</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="quickstart">
+      <h2>Quick Start (Zero Third-Party Dependencies)</h2>
+      <pre><code>from datasets import load_dataset
+DATASET_ID = "ant-intl/DeveloperSkills-Code2Skill"
+cards = load_dataset(DATASET_ID, "cards", split="train")
+edges = load_dataset(DATASET_ID, "edges", split="train")
+patterns = load_dataset(DATASET_ID, "pattern_annotations", split="train")</code></pre>
+      <pre><code>git clone https://github.com/ant-intl/Code2Skill.git &amp;&amp; cd Code2Skill
+python3 -m venv .venv &amp;&amp; . .venv/bin/activate &amp;&amp; pip install -e .
+PYTHONPATH=src python examples/offline_demo.py</code></pre>
+    </section>
+
+    <section id="citation">
+      <h2>Citation (BibTeX)</h2>
+      <pre><code>@misc{tong2026code2skill,
+  title         = {Grounded Skill Synthesis from Code at Scale for Agentic Intelligence},
+  author        = {Yongqi Tong and Pan Wang and Hang Wang and Jianshe Li and Xin Zhang and Jiang-Ming Yang and Wei Wu},
+  year          = {2026},
+  eprint        = {2609.05571},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.SE},
+  url           = {https://arxiv.org/abs/2609.05571}
+}</code></pre>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>Code2Skill Official Project Page &middot; <a href="https://arxiv.org/abs/2609.05571" rel="noopener">arXiv:2609.05571</a></div>
+      <div><a href="https://github.com/ant-intl/Code2Skill" rel="noopener">GitHub</a> &middot; <a href="https://huggingface.co/datasets/ant-intl/DeveloperSkills-Code2Skill" rel="noopener">HF Dataset</a> &middot; <a href="./llms.txt">llms.txt</a></div>
+    </div>
+  </footer>
+</body>
+</html>
